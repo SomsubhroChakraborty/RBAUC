@@ -1,0 +1,70 @@
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate,
+} from "react-router-dom";
+
+import Login from "./pages/Login";
+import FileManager from "./pages/FileManager";
+
+const ProtectedRoute = ({ children }) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        return (
+            <Navigate
+                to="/login"
+                replace
+            />
+        );
+    }
+
+    return children;
+};
+
+function App() {
+    return (
+        <BrowserRouter>
+            <Routes>
+
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
+
+                <Route
+                    path="/files"
+                    element={
+                        <ProtectedRoute>
+                            <FileManager />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/"
+                    element={
+                        <Navigate
+                            to="/files"
+                            replace
+                        />
+                    }
+                />
+
+                <Route
+                    path="*"
+                    element={
+                        <Navigate
+                            to="/files"
+                            replace
+                        />
+                    }
+                />
+
+            </Routes>
+        </BrowserRouter>
+    );
+}
+
+export default App;
