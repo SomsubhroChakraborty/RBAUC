@@ -899,126 +899,123 @@ const FileManager = () => {
                   )}
                 </section>
 
-                {/* FILES */}
-                <section>
-                  <div className="mb-3.5 flex items-center justify-between">
-                    <h3 className="text-sm font-semibold uppercase tracking-wider text-[#94a3b8]">
-                      Files
-                    </h3>
-                    <span className="text-xs tabular-nums text-[#64748b]">
-                      {filteredFiles.length} file
-                      {filteredFiles.length !== 1 ? "s" : ""}
-                    </span>
-                  </div>
+            {/* FILES */}
+<section>
+  <div className="mb-3.5 flex items-center justify-between">
+    <h3 className="text-sm font-semibold uppercase tracking-wider text-[#94a3b8]">
+      Files
+    </h3>
+    <span className="text-xs tabular-nums text-[#64748b]">
+      {filteredFiles.length} file{filteredFiles.length !== 1 ? "s" : ""}
+    </span>
+  </div>
 
-                  {filteredFiles.length > 0 ? (
-                    <div className="overflow-hidden rounded-xl border border-[#1e2530] bg-[#161b22]">
-                      {filteredFiles.map((file, index) => {
-                        const Icon = iconFor(file.mime_type);
-                        return (
-                          <div
-                            key={file.id}
-                            role="button"
-                            tabIndex={0}
-                            onDoubleClick={() => openFile(file)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" || e.key === " ")
-                                openFile(file);
-                            }}
-                            className={`group relative flex cursor-pointer items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-[#1a2029] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#34d399]/30 ${
-                              index !== filteredFiles.length - 1
-                                ? "border-b border-[#1e2530]"
-                                : ""
-                            }`}
-                          >
-                            <div className="flex min-w-0 items-center gap-3.5">
-                              <div
-                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-                                style={{ backgroundColor: ACCENT_DIM }}
-                              >
-                                <Icon
-                                  size={18}
-                                  style={{ color: ACCENT }}
-                                  strokeWidth={1.75}
-                                />
-                              </div>
-                              <div className="min-w-0">
-                                <h4 className="truncate text-sm font-medium text-white">
-                                  {file.original_name}
-                                </h4>
-                                <p className="mt-0.5 font-mono text-[11px] text-[#64748b]">
-                                  {file.mime_type} · {formatBytes(file.size)}
-                                </p>
-                              </div>
-                            </div>
+  {filteredFiles.length > 0 ? (
+    <div className="overflow-visible rounded-xl border border-[#1e2530] bg-[#161b22]">
+      {filteredFiles.map((file, index) => {
+        const Icon = iconFor(file.mime_type);
+        return (
+          <div
+            key={file.id}
+            role="button"
+            tabIndex={0}
+            onDoubleClick={() => openFile(file)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") openFile(file);
+            }}
+            className={`group relative flex cursor-pointer items-center justify-between gap-4 px-4 py-3.5 transition hover:bg-[#1a2029] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#34d399]/30 ${
+              index !== filteredFiles.length - 1
+                ? "border-b border-[#1e2530]"
+                : ""
+            }`}
+          >
+            <div className="flex min-w-0 items-center gap-3.5">
+              <div
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+                style={{ backgroundColor: ACCENT_DIM }}
+              >
+                <Icon
+                  size={18}
+                  style={{ color: ACCENT }}
+                  strokeWidth={1.75}
+                />
+              </div>
+              <div className="min-w-0">
+                <h4 className="truncate text-sm font-medium text-white">
+                  {file.original_name}
+                </h4>
+                <p className="mt-0.5 font-mono text-[11px] text-[#64748b]">
+                  {file.mime_type} · {formatBytes(file.size)}
+                </p>
+              </div>
+            </div>
 
-                            <div className="flex shrink-0 items-center gap-0.5">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  downloadFile(file);
-                                }}
-                                aria-label={`Download ${file.original_name}`}
-                                className="rounded-md p-1.5 text-[#64748b] opacity-100 transition hover:bg-[#1e2530] hover:text-[#e2e8f0] sm:opacity-0 sm:group-hover:opacity-100"
-                              >
-                                <Download size={16} />
-                              </button>
+            <div className="relative flex shrink-0 items-center gap-0.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  downloadFile(file);
+                }}
+                aria-label={`Download ${file.original_name}`}
+                className="rounded-md p-1.5 text-[#64748b] opacity-100 transition hover:bg-[#1e2530] hover:text-[#e2e8f0] sm:opacity-0 sm:group-hover:opacity-100"
+              >
+                <Download size={16} />
+              </button>
 
-                              <button
-                                type="button"
-                                aria-label={`More options for ${file.original_name}`}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setOpenMenuId(
-                                    openMenuId === `file-${file.id}`
-                                      ? null
-                                      : `file-${file.id}`
-                                  );
-                                }}
-                                className="rounded-md p-1.5 text-[#64748b] transition hover:bg-[#1e2530] hover:text-[#e2e8f0]"
-                              >
-                                <MoreVertical size={16} />
-                              </button>
+              <button
+                type="button"
+                aria-label={`More options for ${file.original_name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpenMenuId(
+                    openMenuId === `file-${file.id}` ? null : `file-${file.id}`
+                  );
+                }}
+                className="rounded-md p-1.5 text-[#64748b] transition hover:bg-[#1e2530] hover:text-[#e2e8f0]"
+              >
+                <MoreVertical size={16} />
+              </button>
 
-                              {openMenuId === `file-${file.id}` && (
-                                <div
-                                  onClick={(e) => e.stopPropagation()}
-                                  className="absolute right-3 top-12 z-10 w-36 overflow-hidden rounded-lg border border-[#1e2530] bg-[#1a2029] shadow-xl shadow-black/40"
-                                >
-                                  <button
-                                    onClick={() => openRename("file", file)}
-                                    className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-[#e2e8f0] hover:bg-[#232a35]"
-                                  >
-                                    <Pencil size={13} /> Rename
-                                  </button>
-                                  <button
-                                    onClick={() => confirmDelete("file", file)}
-                                    className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-[#f87171] hover:bg-[#1c1214]"
-                                  >
-                                    <Trash2 size={13} /> Delete
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <div className="rounded-xl border border-dashed border-[#1e2530] bg-[#11151b] py-12 text-center">
-                      <FileIcon size={36} className="mx-auto text-[#2a3441]" />
-                      <p className="mt-3 text-sm font-medium text-[#64748b]">
-                        {q ? "No files match your search" : "No files"}
-                      </p>
-                      <p className="mt-1 text-xs text-[#3f4b5a]">
-                        {q
-                          ? ""
-                          : "Drag files anywhere on this page, or click Upload"}
-                      </p>
-                    </div>
-                  )}
-                </section>
+              {/* Dropdown menu – now fully visible */}
+              {openMenuId === `file-${file.id}` && (
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="absolute right-0 top-full z-50 mt-1 w-40 overflow-hidden rounded-xl border border-[#1e2530] bg-[#1a2029] py-1 shadow-2xl shadow-black/50"
+                >
+                  <button
+                    onClick={() => openRename("file", file)}
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-sm text-[#e2e8f0] transition hover:bg-[#232a35]"
+                  >
+                    <Pencil size={14} className="text-[#94a3b8]" />
+                    Rename
+                  </button>
+                  <button
+                    onClick={() => confirmDelete("file", file)}
+                    className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-sm text-[#f87171] transition hover:bg-[#1c1214]"
+                  >
+                    <Trash2 size={14} />
+                    Delete
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  ) : (
+    <div className="rounded-xl border border-dashed border-[#1e2530] bg-[#11151b] py-12 text-center">
+      <FileIcon size={36} className="mx-auto text-[#2a3441]" />
+      <p className="mt-3 text-sm font-medium text-[#64748b]">
+        {q ? "No files match your search" : "No files"}
+      </p>
+      <p className="mt-1 text-xs text-[#3f4b5a]">
+        {q ? "" : "Drag files anywhere on this page, or click Upload"}
+      </p>
+    </div>
+  )}
+</section>
               </>
             )}
           </div>
